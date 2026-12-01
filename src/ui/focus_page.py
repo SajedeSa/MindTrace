@@ -236,16 +236,9 @@ def render_focus_page():
     """Main Focus Sessions page."""
 
     st.markdown(
-        '<div class="mt-eyebrow">MINDTRACE WORKSPACE</div>',
-        unsafe_allow_html=True,
-    )
-
-    st.title("Focus Sessions")
-
-    st.markdown(
-        '<p class="mt-subtitle">'
-        'Measure focused work, record interruptions, and review your sessions.'
-        '</p>',
+        """
+        <div class="mt-page-heading"><div><div class="mt-eyebrow">PROTECT YOUR ATTENTION</div><h1>Focus sessions</h1><p class="mt-subtitle">Make space for deep work. Track your time, interruptions, and momentum.</p></div><div class="mt-page-mark">03 <span> / 04</span></div></div>
+        """,
         unsafe_allow_html=True,
     )
 
