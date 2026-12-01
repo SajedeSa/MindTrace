@@ -27,6 +27,13 @@ PAGES = [
     "Insights",
 ]
 
+# A dashboard card can request a workspace through the URL. Transfer that
+# request to the sidebar radio before the widget is created, then clean the URL.
+requested_page = st.query_params.get("page")
+if requested_page in PAGES:
+    st.session_state["workspace_navigation"] = requested_page
+    del st.query_params["page"]
+
 with st.sidebar:
     # A compact brand block keeps navigation visually distinct from page content.
     st.markdown(
