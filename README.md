@@ -125,13 +125,13 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-The repository test suite contains 42 automated tests covering database initialization and integrity, task management, decision management, focus sessions, and insights calculations.
+The repository currently contains 37 automated tests covering database initialization and integrity, task management, decision management, focus sessions, and insights calculations. The test count is based on the test functions currently committed to this branch.
 
 ## Data and Privacy
 
 MindTrace uses SQLite for local data persistence.
 
-The database is stored at:
+The database file is stored at:
 
 ```text
 data/mindtrace.db
