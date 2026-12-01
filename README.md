@@ -1,4 +1,3 @@
-
 # MindTrace
 
 **Personal Decision Intelligence Lab**
@@ -26,6 +25,7 @@ MindTrace is a local-first productivity and decision-tracking application built 
 - Record interruptions.
 - Add session notes.
 - Review historical focus sessions and durations.
+- Enforce at most one active session at the database level.
 
 ### 4. Insights
 - Analyze task completion rates and task distributions.
@@ -35,6 +35,10 @@ MindTrace is a local-first productivity and decision-tracking application built 
 - Compare activity across configurable time periods.
 
 Insights are descriptive summaries of recorded data. They do not claim causal relationships unsupported by the available data.
+
+## Interface
+
+The shared dark interface uses a consistent visual system for navigation, metrics, forms, and data tables. The overview dashboard summarizes persisted activity and links the main modules in one workspace.
 
 ## Tech Stack
 
@@ -121,7 +125,7 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-The current test suite contains 39 automated tests covering database initialization, task management, decision management, focus sessions, and insights calculations.
+The repository test suite contains 42 automated tests covering database initialization and integrity, task management, decision management, focus sessions, and insights calculations.
 
 ## Data and Privacy
 
@@ -140,6 +144,7 @@ The database file is excluded from Git. Application records remain local unless 
 - Modular separation between UI, services, and database access.
 - Persistent data storage with SQLite.
 - Automated testing of service-layer logic.
+- Database-level protection for critical data invariants.
 - Data-driven insights rather than unsupported assumptions.
 - Local-first operation.
 
