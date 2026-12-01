@@ -105,21 +105,26 @@ def render_overview() -> None:
             unsafe_allow_html=True,
         )
         modules = [
-            ("01", "Tasks", "Turn priorities into progress.", "PLAN · ORGANIZE · COMPLETE", "mt-module-purple"),
-            ("02", "Decision journal", "Make choices visible. Learn from outcomes.", "CAPTURE · REFLECT · LEARN", "mt-module-blue"),
-            ("03", "Focus sessions", "Protect your attention and track deep work.", "FOCUS · MEASURE · IMPROVE", "mt-module-green"),
-            ("04", "Insights", "Find patterns in the work you record.", "OBSERVE · UNDERSTAND · ADJUST", "mt-module-peach"),
+            ("01", "Tasks", "Turn priorities into progress.", "PLAN · ORGANIZE · COMPLETE", "mt-module-purple", "Tasks"),
+            ("02", "Decision journal", "Make choices visible. Learn from outcomes.", "CAPTURE · REFLECT · LEARN", "mt-module-blue", "Decision Journal"),
+            ("03", "Focus sessions", "Protect your attention and track deep work.", "FOCUS · MEASURE · IMPROVE", "mt-module-green", "Focus Sessions"),
+            ("04", "Insights", "Find patterns in the work you record.", "OBSERVE · UNDERSTAND · ADJUST", "mt-module-peach", "Insights"),
         ]
         module_columns = st.columns(2, gap="medium")
-        for index, (number, title, copy, tags, module_class) in enumerate(modules):
+        for index, (number, title, copy, tags, module_class, target_page) in enumerate(modules):
             with module_columns[index % 2]:
+                # The full card is a normal link, so it remains keyboard-accessible
+                # and works without custom JavaScript or a third-party component.
                 st.markdown(
+                    f'<a class="mt-module-link" href="?page={target_page}" '
+                    f'aria-label="Open {target_page} workspace">'
                     f'<div class="mt-module-card {module_class}">'
                     f'<div class="mt-module-number">{number}</div>'
                     f'<div class="mt-module-title">{title}</div>'
                     f'<div class="mt-module-copy">{copy}</div>'
                     f'<div class="mt-module-tags">{tags}</div>'
-                    f'</div>',
+                    f'<div class="mt-module-open">OPEN WORKSPACE <span aria-hidden="true">↗</span></div>'
+                    f'</div></a>',
                     unsafe_allow_html=True,
                 )
 
