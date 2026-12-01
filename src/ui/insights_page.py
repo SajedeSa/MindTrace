@@ -257,16 +257,16 @@ def render_insights_page():
     ]
 
     st.markdown(
-        '<div class="mt-eyebrow">PERSONAL INTELLIGENCE LAB</div>',
-        unsafe_allow_html=True,
-    )
-
-    st.title("Insights")
-
-    st.markdown(
-        '<p class="mt-subtitle">'
-        'Explore patterns in your tasks, decisions, and focused work.'
-        '</p>',
+        """
+        <div class="mt-page-heading">
+            <div>
+                <div class="mt-eyebrow">SEE THE BIGGER PICTURE</div>
+                <h1>Insights</h1>
+                <p class="mt-subtitle">Turn recorded activity into a clearer picture of your habits and progress.</p>
+            </div>
+            <div class="mt-page-mark">04 <span> / 04</span></div>
+        </div>
+        """,
         unsafe_allow_html=True,
     )
 
