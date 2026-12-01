@@ -1,4 +1,4 @@
-
+import sqlite3
 from datetime import datetime
 from typing import Optional
 
@@ -22,112 +22,44 @@ def start_focus_session(task_id: Optional[int] = None) -> int:
         ):
             raise ValueError("Task ID must be a positive integer.")
 
-    with get_connection() as connection:
-        if task_id is not None:
-            task = connection.execute(
-                "SELECT id FROM tasks WHERE id = ?",
-                (task_id,),
+    try:
+        with get_connection() as connection:
+            if task_id is not None:
+                task = connection.execute(
+                    "SELECT id FROM tasks WHERE id = ?",
+                    (task_id,),
+                ).fetchone()
+
+                if task is None:
+                    raise ValueError("The selected task does not exist.")
+
+            active_session = connection.execute(
+                """
+                SELECT id
+                FROM focus_sessions
+                WHERE ended_at IS NULL
+                LIMIT 1
+                """
             ).fetchone()
 
-            if task is None:
-                raise ValueError("The selected task does not exist.")
+            if active_session is not None:
+                raise ValueError("A focus session is already active.")
 
-        active_session = connection.execute(
-            """
-            SELECT id
-            FROM focus_sessions
-            WHERE ended_at IS NULL
-            LIMIT 1
-            """
-        ).fetchone()
+            cursor = connection.execute(
+                """
+                INSERT INTO focus_sessions (task_id, started_at)
+                VALUES (?, ?)
+                """,
+                (task_id, _current_timestamp()),
+            )
 
-        if active_session is not None:
-            raise ValueError("A focus session is already active.")
+            return cursor.lastrowid
 
-        cursor = connection.execute(
-            """
-            INSERT INTO focus_sessions (task_id, started_at)
-            VALUES (?, ?)
-            """,
-            (task_id, _current_timestamp()),
-        )
+    except sqlite3.IntegrityError as error:
+        # The unique index is the final guard if concurrent requests pass the
+        # service-level check before either request inserts its session.
+        if "idx_one_active_focus_session" in str(error):
+            raise ValueError("A focus session is already active.") from error
 
-        return cursor.lastrowid
-
-
-def get_active_focus_session():
-    """Retrieve the currently active focus session, if one exists."""
-
-    with get_connection() as connection:
-        return connection.execute(
-            """
-            SELECT
-                focus_sessions.*,
-                tasks.title AS task_title
-            FROM focus_sessions
-            LEFT JOIN tasks ON tasks.id = focus_sessions.task_id
-            WHERE focus_sessions.ended_at IS NULL
-            ORDER BY focus_sessions.id DESC
-            LIMIT 1
-            """
-        ).fetchone()
-
-
-def increment_interruption(session_id: int) -> bool:
-    """Increase the interruption count of an active session."""
-
-    with get_connection() as connection:
-        cursor = connection.execute(
-            """
-            UPDATE focus_sessions
-            SET interruption_count = interruption_count + 1
-            WHERE id = ? AND ended_at IS NULL
-            """,
-            (session_id,),
-        )
-
-        return cursor.rowcount > 0
-
-
-def end_focus_session(
-    session_id: int,
-    notes: str = "",
-) -> bool:
-    """End an active focus session and save its notes."""
-
-    if not isinstance(notes, str):
-        raise ValueError("Session notes must be text.")
-
-    with get_connection() as connection:
-        cursor = connection.execute(
-            """
-            UPDATE focus_sessions
-            SET
-                ended_at = ?,
-                notes = ?
-            WHERE id = ? AND ended_at IS NULL
-            """,
-            (
-                _current_timestamp(),
-                notes.strip(),
-                session_id,
-            ),
-        )
-
-        return cursor.rowcount > 0
-
-
-def get_focus_sessions():
-    """Retrieve all focus sessions with their related task titles."""
-
-    with get_connection() as connection:
-        return connection.execute(
-            """
-            SELECT
-                focus_sessions.*,
-                tasks.title AS task_title
-            FROM focus_sessions
-            LEFT JOIN tasks ON tasks.id = focus_sessions.task_id
-            ORDER BY focus_sessions.started_at DESC, focus_sessions.id DESC
-            """
-        ).fetchall()
+        # Preserve unrelated integrity errors, such as a foreign-key failure.
+        raise
