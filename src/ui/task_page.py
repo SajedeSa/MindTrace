@@ -171,14 +171,9 @@ def render_task_page():
     """Main Task Management page."""
 
     st.markdown(
-        '<div class="mt-eyebrow">MINDTRACE WORKSPACE</div>',
-        unsafe_allow_html=True,
-    )
-
-    st.title("Task Management")
-
-    st.markdown(
-        '<p class="mt-subtitle">' "Capture, organize, and track your work." "</p>",
+        """
+        <div class="mt-page-heading"><div><div class="mt-eyebrow">PLAN & EXECUTE</div><h1>Task management</h1><p class="mt-subtitle">Turn priorities into progress. Keep your next action visible.</p></div><div class="mt-page-mark">01 <span> / 04</span></div></div>
+        """,
         unsafe_allow_html=True,
     )
 
