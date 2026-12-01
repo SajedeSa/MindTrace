@@ -534,6 +534,75 @@ def apply_theme() -> None:
         }
 
 
+
+        /* Dashboard workspace cards are full-surface, keyboard-accessible links. */
+        .mt-module-link {
+            display: block;
+            color: inherit !important;
+            text-decoration: none !important;
+            border-radius: 18px;
+            outline-offset: 4px;
+        }
+
+        .mt-module-link:hover,
+        .mt-module-link:focus {
+            color: inherit !important;
+            text-decoration: none !important;
+        }
+
+        .mt-module-link:focus-visible {
+            outline: 2px solid var(--mt-accent);
+        }
+
+        .mt-module-link .mt-module-card {
+            min-height: 194px;
+            margin-bottom: 14px;
+            cursor: pointer;
+        }
+
+        .mt-module-link:hover .mt-module-card {
+            transform: translateY(-4px);
+            border-color: var(--mt-module-accent);
+            box-shadow: 0 15px 32px rgba(0,0,0,.2);
+        }
+
+        .mt-module-open {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 13px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(201,175,234,.12);
+            color: var(--mt-module-accent);
+            font-size: .59rem;
+            font-weight: 780;
+            letter-spacing: .12em;
+            opacity: .78;
+            transition: opacity .18s ease, letter-spacing .18s ease;
+        }
+
+        .mt-module-link:hover .mt-module-open {
+            opacity: 1;
+            letter-spacing: .15em;
+        }
+
+        .mt-module-open span {
+            font-size: .95rem;
+            transition: transform .18s ease;
+        }
+
+        .mt-module-link:hover .mt-module-open span {
+            transform: translate(2px, -2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mt-module-link .mt-module-card,
+            .mt-module-open,
+            .mt-module-open span {
+                transition: none !important;
+            }
+        }
+
         /* Subtle motion: orbiting rings, floating light spheres, and a breathing core. */
         .mt-hero {
             isolation: isolate;
