@@ -1,48 +1,154 @@
+
 # MindTrace
 
-**Personal Decision Intelligence Lab** — a local-first app for recording tasks, decisions, and focus sessions, then analyzing patterns from the data.
+**Personal Decision Intelligence Lab**
 
-## Current version
+MindTrace is a local-first productivity and decision-tracking application built with Python, Streamlit, and SQLite. It helps users organize tasks, document decisions, track focused work, and analyze patterns based on their recorded activity.
 
-`v0.1.0` — foundation:
-- Modular Streamlit application structure
-- SQLite database schema for tasks, decisions, and focus sessions
-- Dark interface shell and workspace navigation
-- Initial database tests
+## Features
 
-## Tech stack
+### 1. Task Management
+- Create, edit, and delete tasks.
+- Manage task status through Kanban and table views.
+- Set task priorities, due dates, and estimated durations.
+- Search, filter, and sort tasks.
+- Track task completion statistics.
 
-Python · Streamlit · SQLite · Plotly · Pandas · Pytest
+### 2. Decision Journal
+- Record decisions, context, available options, and expected outcomes.
+- Update existing decision records.
+- Review decisions by recording actual outcomes and review notes.
+- Track reviewed and pending decisions.
 
-## Run locally (Windows / VS Code)
+### 3. Focus Sessions
+- Start independent or task-linked focus sessions.
+- Monitor elapsed focus time with a live timer.
+- Record interruptions.
+- Add session notes.
+- Review historical focus sessions and durations.
+
+### 4. Insights
+- Analyze task completion rates and task distributions.
+- Review focus duration and interruption metrics.
+- Track decision review statistics.
+- Explore daily productivity trends.
+- Compare activity across configurable time periods.
+
+Insights are descriptive summaries of recorded data. They do not claim causal relationships unsupported by the available data.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Application logic |
+| Streamlit | User interface |
+| SQLite | Local data persistence |
+| Plotly | Interactive charts |
+| Pandas | Data processing |
+| Pytest | Automated testing |
+
+## Project Structure
+
+```text
+MindTrace/
+├── app.py
+├── requirements.txt
+├── README.md
+├── data/
+├── src/
+│   ├── database.py
+│   ├── services/
+│   │   ├── task_service.py
+│   │   ├── decision_service.py
+│   │   ├── focus_service.py
+│   │   └── insights_service.py
+│   └── ui/
+│       ├── components/
+│       ├── task_page.py
+│       ├── decision_page.py
+│       ├── focus_page.py
+│       ├── insights_page.py
+│       ├── pages.py
+│       └── theme.py
+└── tests/
+    ├── test_database.py
+    ├── test_task_service.py
+    ├── test_decision_service.py
+    ├── test_focus_service.py
+    └── test_insights_service.py
+```
+
+## Installation
+
+### Requirements
+- Python 3.10 or later
+- pip
+
+### Windows / PowerShell
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/SajedeSa/MindTrace.git
+cd MindTrace
+```
+
+Create and activate a virtual environment:
 
 ```powershell
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+Run the application:
+
+```powershell
 streamlit run app.py
 ```
 
-If PowerShell blocks activation, run this once in the current terminal:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
+## Running Tests
 
-## Run tests
+Run the complete test suite:
 
 ```powershell
-pytest
+python -m pytest -v
 ```
 
-## Data and privacy
+The current test suite contains 39 automated tests covering database initialization, task management, decision management, focus sessions, and insights calculations.
 
-The SQLite database is stored locally at `data/mindtrace.db` and is excluded from Git.
+## Data and Privacy
 
-## Roadmap
+MindTrace uses SQLite for local data persistence.
 
-- [x] Foundation: application structure, database, dark UI
-- [ ] Task capture and task lifecycle
-- [ ] Decision journal
-- [ ] Focus session tracking
-- [ ] Data analysis and visual insights
+The database is stored at:
+
+```text
+data/mindtrace.db
+```
+
+The database file is excluded from Git. Application records remain local unless the user independently chooses to share or transfer them.
+
+## Development Principles
+
+- Modular separation between UI, services, and database access.
+- Persistent data storage with SQLite.
+- Automated testing of service-layer logic.
+- Data-driven insights rather than unsupported assumptions.
+- Local-first operation.
+
+## Current Status
+
+The core application modules are implemented:
+- Task Management
+- Decision Journal
+- Focus Sessions
+- Insights
+
+The current development phase focuses on code quality, usability, documentation, and further validation.
