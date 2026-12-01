@@ -357,16 +357,9 @@ def render_decision_page():
     """Main Decision Journal page."""
 
     st.markdown(
-        '<div class="mt-eyebrow">MINDTRACE WORKSPACE</div>',
-        unsafe_allow_html=True,
-    )
-
-    st.title("Decision Journal")
-
-    st.markdown(
-        '<p class="mt-subtitle">'
-        'Record your choices, evaluate outcomes, and learn from decisions.'
-        '</p>',
+        """
+        <div class="mt-page-heading"><div><div class="mt-eyebrow">THINK WITH INTENTION</div><h1>Decision journal</h1><p class="mt-subtitle">Capture the reasoning behind your choices, then learn from what follows.</p></div><div class="mt-page-mark">02 <span> / 04</span></div></div>
+        """,
         unsafe_allow_html=True,
     )
 
