@@ -125,7 +125,7 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-The repository currently contains 37 automated tests covering database initialization and integrity, task management, decision management, focus sessions, and insights calculations. The test count is based on the test functions currently committed to this branch.
+The current suite contains 37 test functions. Including the six parameterized cases for invalid analysis periods, pytest collects 42 test cases. Coverage includes database initialization and integrity, task management, decision management, focus sessions, and insights calculations.
 
 ## Data and Privacy
 
