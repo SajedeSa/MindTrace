@@ -250,6 +250,12 @@ def render_productivity_trends():
 
 
 def render_insights_page():
+    # Keep every analytics chart aligned with the charcoal and soft-purple UI.
+    px.defaults.template = "plotly_dark"
+    px.defaults.color_discrete_sequence = [
+        "#c9afea", "#9b83c5", "#8bd5b5", "#e8c58b"
+    ]
+
     st.markdown(
         '<div class="mt-eyebrow">PERSONAL INTELLIGENCE LAB</div>',
         unsafe_allow_html=True,
