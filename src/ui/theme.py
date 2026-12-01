@@ -434,7 +434,7 @@ def apply_theme() -> None:
         .mt-stat-card:hover { transform: translateY(-4px); border-color: var(--mt-stat-accent); box-shadow: 0 16px 35px rgba(0,0,0,.2); }
         .mt-stat-top { display:flex; justify-content:space-between; align-items:center; color:#8f829e; font-size:.66rem; font-weight:700; letter-spacing:.12em; }
         .mt-stat-indicator { width:7px; height:7px; border-radius:50%; background:var(--mt-stat-accent); box-shadow:0 0 12px var(--mt-stat-accent); }
-        .mt-stat-label { margin-top:20px; color:#b8ad c4; color:#b8adc4; font-size:.68rem; font-weight:720; letter-spacing:.11em; }
+        .mt-stat-label { margin-top:20px; color:#b8adc4; font-size:.68rem; font-weight:720; letter-spacing:.11em; }
         .mt-stat-value { margin-top:5px; color:#f5effa; font-size:2.1rem; line-height:1.1; font-weight:780; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
         .mt-stat-note { margin-top:7px; color:#9f93ad; font-size:.75rem; }
         .mt-metric-lilac { --mt-stat-accent:#c9afea; --mt-stat-glow:#a47bc9; }
@@ -499,6 +499,38 @@ def apply_theme() -> None:
             .mt-hero-date { display:none; }
             .mt-section-heading { align-items:start; }
             .mt-section-note { display:none; }
+        }
+
+        
+        .mt-page-heading {
+            display:flex; align-items:center; justify-content:space-between; gap:20px;
+            padding:8px 0 23px; margin-bottom:22px;
+            border-bottom:1px solid rgba(201,175,234,.13);
+        }
+        .mt-page-heading h1 { margin:0 0 8px; text-transform:none; }
+        .mt-page-heading .mt-subtitle { margin:0; max-width:650px; }
+        .mt-page-mark {
+            display:grid; place-items:center; min-width:76px; height:58px;
+            padding:0 13px; border:1px solid var(--mt-border);
+            border-radius:15px; color:#d5c1e8; background:rgba(173,134,216,.08);
+            font-size:.95rem; font-weight:800; letter-spacing:.04em;
+        }
+        .mt-page-mark span { color:#887b96; font-size:.65rem; font-weight:600; }
+        [data-testid="stVerticalBlockBorderWrapper"] {
+            border-color:var(--mt-border-soft) !important;
+            border-radius:16px !important;
+            background:rgba(29,23,39,.62);
+        }
+        [data-testid="stExpander"] summary { color:#e9e0f1; font-weight:650; }
+        [data-testid="stExpander"] summary:hover { color:var(--mt-accent); }
+        [data-testid="stSegmentedControl"] button[aria-pressed="true"] {
+            background:rgba(173,134,216,.2) !important;
+            color:#e8d8f8 !important;
+            border-color:rgba(201,175,234,.35) !important;
+        }
+        @media (max-width:640px) {
+            .mt-page-heading { align-items:flex-start; }
+            .mt-page-mark { min-width:58px; height:48px; }
         }
 
         </style>
