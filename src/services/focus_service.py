@@ -1,4 +1,4 @@
-
+import sqlite3
 from datetime import datetime
 from typing import Optional
 
@@ -22,37 +22,47 @@ def start_focus_session(task_id: Optional[int] = None) -> int:
         ):
             raise ValueError("Task ID must be a positive integer.")
 
-    with get_connection() as connection:
-        if task_id is not None:
-            task = connection.execute(
-                "SELECT id FROM tasks WHERE id = ?",
-                (task_id,),
+    try:
+        with get_connection() as connection:
+            if task_id is not None:
+                task = connection.execute(
+                    "SELECT id FROM tasks WHERE id = ?",
+                    (task_id,),
+                ).fetchone()
+
+                if task is None:
+                    raise ValueError("The selected task does not exist.")
+
+            active_session = connection.execute(
+                """
+                SELECT id
+                FROM focus_sessions
+                WHERE ended_at IS NULL
+                LIMIT 1
+                """
             ).fetchone()
 
-            if task is None:
-                raise ValueError("The selected task does not exist.")
+            if active_session is not None:
+                raise ValueError("A focus session is already active.")
 
-        active_session = connection.execute(
-            """
-            SELECT id
-            FROM focus_sessions
-            WHERE ended_at IS NULL
-            LIMIT 1
-            """
-        ).fetchone()
+            cursor = connection.execute(
+                """
+                INSERT INTO focus_sessions (task_id, started_at)
+                VALUES (?, ?)
+                """,
+                (task_id, _current_timestamp()),
+            )
 
-        if active_session is not None:
-            raise ValueError("A focus session is already active.")
+            return cursor.lastrowid
 
-        cursor = connection.execute(
-            """
-            INSERT INTO focus_sessions (task_id, started_at)
-            VALUES (?, ?)
-            """,
-            (task_id, _current_timestamp()),
-        )
+    except sqlite3.IntegrityError as error:
+        # The database index closes the race where two callers both pass the
+        # service-level check before either one inserts an active session.
+        if "idx_one_active_focus_session" in str(error):
+            raise ValueError("A focus session is already active.") from error
 
-        return cursor.lastrowid
+        # Do not disguise unrelated integrity errors (for example, FK errors).
+        raise
 
 
 def get_active_focus_session():

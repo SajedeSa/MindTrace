@@ -250,17 +250,23 @@ def render_productivity_trends():
 
 
 def render_insights_page():
-    st.markdown(
-        '<div class="mt-eyebrow">PERSONAL INTELLIGENCE LAB</div>',
-        unsafe_allow_html=True,
-    )
+    # Keep every analytics chart aligned with the charcoal and soft-purple UI.
+    px.defaults.template = "plotly_dark"
+    px.defaults.color_discrete_sequence = [
+        "#c9afea", "#9b83c5", "#8bd5b5", "#e8c58b"
+    ]
 
-    st.title("Insights")
-
     st.markdown(
-        '<p class="mt-subtitle">'
-        'Explore patterns in your tasks, decisions, and focused work.'
-        '</p>',
+        """
+        <div class="mt-page-heading">
+            <div>
+                <div class="mt-eyebrow">SEE THE BIGGER PICTURE</div>
+                <h1>Insights</h1>
+                <p class="mt-subtitle">Turn recorded activity into a clearer picture of your habits and progress.</p>
+            </div>
+            <div class="mt-page-mark">04 <span> / 04</span></div>
+        </div>
+        """,
         unsafe_allow_html=True,
     )
 
