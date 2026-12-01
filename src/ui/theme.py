@@ -533,6 +533,133 @@ def apply_theme() -> None:
             .mt-page-mark { min-width:58px; height:48px; }
         }
 
+
+        /* Subtle motion: orbiting rings, floating light spheres, and a breathing core. */
+        .mt-hero {
+            isolation: isolate;
+            animation: mt-hero-glow 12s ease-in-out infinite alternate;
+        }
+
+        .mt-hero-orbit::before,
+        .mt-hero-orbit::after {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(1px);
+        }
+
+        .mt-hero-orbit::before {
+            width: 25px;
+            height: 25px;
+            top: 39px;
+            right: 20px;
+            background: radial-gradient(circle at 35% 30%, #f0e5ff, #b18bd8 48%, rgba(177,139,216,.08) 76%);
+            box-shadow: 0 0 28px rgba(201,175,234,.5);
+            animation: mt-float-a 8s ease-in-out infinite;
+        }
+
+        .mt-hero-orbit::after {
+            width: 15px;
+            height: 15px;
+            left: 19px;
+            bottom: 20px;
+            background: radial-gradient(circle at 35% 30%, #d7fff0, #8bd5b5 55%, rgba(139,213,181,.08) 78%);
+            box-shadow: 0 0 22px rgba(139,213,181,.42);
+            animation: mt-float-b 9.5s ease-in-out infinite;
+        }
+
+        .mt-orbit-ring-one {
+            transform-origin: 50% 50%;
+            animation: mt-orbit-spin 48s linear infinite;
+        }
+
+        .mt-orbit-ring-two {
+            transform-origin: 50% 50%;
+            animation: mt-orbit-spin-reverse 34s linear infinite;
+        }
+
+        .mt-orbit-core {
+            animation: mt-core-float 6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .mt-orbit-node {
+            will-change: transform, opacity;
+        }
+
+        .mt-node-one { animation: mt-node-drift-one 7s ease-in-out infinite; }
+        .mt-node-two { animation: mt-node-drift-two 8.5s ease-in-out infinite; }
+        .mt-node-three { animation: mt-node-drift-three 7.8s ease-in-out infinite; }
+
+        .mt-live-dot {
+            animation: mt-live-pulse 2.8s ease-in-out infinite;
+        }
+
+        @keyframes mt-hero-glow {
+            from { box-shadow: 0 22px 55px rgba(0,0,0,.22), 0 0 0 rgba(177,139,216,0); }
+            to { box-shadow: 0 24px 58px rgba(0,0,0,.24), 0 0 34px rgba(177,139,216,.07); }
+        }
+
+        @keyframes mt-orbit-spin {
+            from { transform: rotate(-24deg); }
+            to { transform: rotate(336deg); }
+        }
+
+        @keyframes mt-orbit-spin-reverse {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        @keyframes mt-core-float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.025); }
+        }
+
+        @keyframes mt-float-a {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-12px, 17px, 0); }
+        }
+
+        @keyframes mt-float-b {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(13px, -15px, 0); }
+        }
+
+        @keyframes mt-node-drift-one {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(7px, 13px, 0); }
+        }
+
+        @keyframes mt-node-drift-two {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-5px, -11px, 0); }
+        }
+
+        @keyframes mt-node-drift-three {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(8px, -8px, 0); }
+        }
+
+        @keyframes mt-live-pulse {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(139,213,181,.12), 0 0 14px rgba(139,213,181,.35); }
+            50% { box-shadow: 0 0 0 7px rgba(139,213,181,.04), 0 0 22px rgba(139,213,181,.58); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mt-hero,
+            .mt-hero-orbit::before,
+            .mt-hero-orbit::after,
+            .mt-orbit-ring-one,
+            .mt-orbit-ring-two,
+            .mt-orbit-core,
+            .mt-orbit-node,
+            .mt-live-dot {
+                animation: none !important;
+            }
+        }
+
         </style>
         """,
         unsafe_allow_html=True,
