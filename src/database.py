@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS focus_sessions (
 """
 
 # The partial unique index makes the single-active-session rule a database
-# invariant, rather than relying only on a check in the service layer.
+# invariant, including when multiple requests attempt to start sessions.
 ACTIVE_SESSION_INDEX = """
 CREATE UNIQUE INDEX IF NOT EXISTS idx_one_active_focus_session
 ON focus_sessions((1))
@@ -82,9 +82,9 @@ def init_db() -> None:
     """Create tables, apply additive migrations, and enforce data invariants."""
 
     with get_connection() as connection:
-        # Apply the base tables first; the index is installed after legacy data
-        # has been checked so an older database fails with an actionable message.
-        connection.executescript(BASE_SCHEMA)
+        # executescript otherwise commits an open transaction before running.
+        # Explicit BEGIN keeps schema creation and migrations atomic together.
+        connection.executescript("BEGIN IMMEDIATE;\n" + BASE_SCHEMA)
 
         task_columns = {
             row["name"] for row in connection.execute("PRAGMA table_info(tasks)")
@@ -93,8 +93,7 @@ def init_db() -> None:
             connection.execute("ALTER TABLE tasks ADD COLUMN due_date TEXT")
 
         decision_columns = {
-            row["name"]
-            for row in connection.execute("PRAGMA table_info(decisions)")
+            row["name"] for row in connection.execute("PRAGMA table_info(decisions)")
         }
         if "actual_outcome" not in decision_columns:
             connection.execute(
@@ -112,7 +111,7 @@ def init_db() -> None:
                 """
             )
 
-        # Do not silently discard or end legacy sessions during migration.
+        # Never silently discard legacy sessions to make the new index fit.
         active_count = connection.execute(
             "SELECT COUNT(*) FROM focus_sessions WHERE ended_at IS NULL"
         ).fetchone()[0]
